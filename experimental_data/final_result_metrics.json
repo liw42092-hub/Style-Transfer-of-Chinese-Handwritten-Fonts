@@ -1,0 +1,32 @@
+{
+  "task": "Chinese handwritten/calligraphy font style transfer",
+  "final_models": {
+    "gan": {
+      "checkpoint": "../final_models/gan_final_pix2pix.pt",
+      "result_figure": "figures/gan_result_epoch25.png",
+      "log": "logs/gan_final_train.log",
+      "selected_epoch": 25,
+      "metrics": {
+        "val_score": 1.835,
+        "val_L1": 0.371,
+        "val_wL1": 0.496,
+        "val_Dice": 0.396,
+        "val_SSIMloss": 0.484
+      }
+    },
+    "diffusion": {
+      "checkpoint": "../final_models/diffusion_final_ddim.pt",
+      "result_figure": "figures/diffusion_result_epoch339.png",
+      "log": "logs/diffusion_final_train.log",
+      "selected_epoch": 339,
+      "metrics": {
+        "sample_seen_score": 0.6098,
+        "sample_seen_L1": 0.1420,
+        "sample_seen_wL1": 0.1896,
+        "sample_seen_Dice": 0.2297,
+        "sample_seen_SSIMloss": 0.1356
+      }
+    }
+  },
+  "note": "The CSV file records representative validation/sample metrics used in the report. Lower score, L1, wL1, Dice and SSIMloss indicate better reconstruction/structure quality."
+}

@@ -1,0 +1,19 @@
+experimental_data 文件夹内容说明：
+
+1. metrics_summary.csv
+   GAN 与扩散模型的关键 epoch 指标汇总。
+
+2. final_result_metrics.json
+   两个最终模型、对应结果图和最终展示指标的摘要。
+
+3. logs/gan_final_train.log
+   GAN 最终微调阶段训练日志。
+
+4. logs/diffusion_final_train.log
+   扩散模型最终阶段训练日志。
+
+5. figures/gan_result_epoch25.png
+   GAN 基线最终展示图。
+
+6. figures/diffusion_result_epoch339.png
+   扩散模型最终展示图。

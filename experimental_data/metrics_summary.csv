@@ -1,0 +1,10 @@
+model,stage,epoch,score,L1,wL1,Dice,SSIMloss,source
+GAN,pix2pix_safegan_refine,18,1.835,0.371,0.496,0.396,0.485,logs/gan_final_train.log
+GAN,pix2pix_safegan_refine,19,1.833,0.372,0.497,0.396,0.486,logs/gan_final_train.log
+GAN,pix2pix_safegan_refine,20,1.827,0.369,0.499,0.396,0.480,logs/gan_final_train.log
+GAN,pix2pix_safegan_refine,21,1.828,0.370,0.499,0.397,0.482,logs/gan_final_train.log
+GAN,pix2pix_safegan_refine,25,1.835,0.371,0.496,0.396,0.484,logs/gan_final_train.log
+Diffusion,ddim_x0_refine,338,0.5675,0.1342,0.1689,0.2161,0.1264,logs/diffusion_final_train.log
+Diffusion,ddim_x0_refine,339,0.6098,0.1420,0.1896,0.2297,0.1356,logs/diffusion_final_train.log
+Diffusion,ddim_x0_refine,341,0.5214,0.1184,0.1623,0.1999,0.1121,logs/diffusion_final_train.log
+Diffusion,ddim_x0_refine,347,0.5121,0.1214,0.1484,0.1986,0.1124,logs/diffusion_final_train.log
