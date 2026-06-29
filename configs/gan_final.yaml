@@ -1,60 +1,68 @@
-extends: configs/pix2pix_safegan_finetune.yaml
-
-# Roll back to the visually better epoch17 SafeGAN-finetune model and continue
-# with a light style-preserving refinement.
-#
-# Compared with pix2pix_safegan_crisp.yaml this does NOT aggressively clean the
-# output.  The aim is:
-#   1) keep the calligraphy-like dark brush feeling from epoch17;
-#   2) gently recover character readability;
-#   3) avoid drifting to either black blobs or printed Song/Hei content.
-ckpt_prefix: pix2pix_calligraphy_safegan_epoch17_refine
-reset_best: true
-
+project_root: .
+seed: 2026
+image_size: 128
+num_workers: 2
+ckpt_prefix: gan_final
+style_filter: calligraphy_all
+val_style_filter: calligraphy_labeled
+batch_size: 8
 epochs: 12
-lr: 0.000006
-d_lr: 0.0000015
+lr: 6.0e-06
+d_lr: 1.5e-06
 style_encoder_lr_mult: 0.06
-
-# Keep a small adversarial signal for brush texture, but slow the discriminator
-# because it was already too confident after epoch17.
-gan_start_epoch: 0
-gan_ramp_epochs: 1
-adv_weight: 0.008
-d_every: 5
-
-# Preserve the successful epoch17 direction.  Target/style terms remain stronger
-# than content terms; content only acts as a skeleton anchor.
+style_dim: 256
+num_refs: 8
+gan_in_channels: 1
+gan_ref_map: none
+gan_residual_output: false
+reset_output_head: false
+gan_content_weight: 0.92
+gan_residual_scale: 0.38
+ref_sampling: similar_content
+similar_ref_topk: 48
+similar_ref_candidates: 256
+sample_adaptive_refs: true
+allow_self_refs: false
+target_ref_prob: 0.0
+target_ref_count: 1
 lambda_l1: 9.5
 lambda_plain_l1: 0.8
 lambda_ssim: 0.9
 lambda_dice: 4.2
 lambda_edge: 3.2
-lambda_content_l1: 1.4
 lambda_content_dice: 3.2
 lambda_content_edge: 3.4
 lambda_ink_bce: 0.08
-lambda_bg_noise: 0.30
-lambda_binary_confidence: 0.010
+lambda_bg_noise: 0.3
+lambda_binary_confidence: 0.01
 lambda_style: 0.0
 lambda_style_stats: 0.24
 lambda_style_triplet: 0.08
 style_triplet_margin: 0.05
 ink_weight: 9.5
 content_weight_in_wl1: 0.42
-
-# Best score should not over-prefer printed-content copying.  It still rewards
-# readable structure, but the validation target and style metrics dominate.
+bg_noise_threshold: 0.08
+gan_start_epoch: 0
+gan_ramp_epochs: 1
+adv_weight: 0.008
+d_every: 5
 score_edge_weight: 0.55
-score_content_l1_weight: 0.15
 score_content_dice_weight: 0.65
 score_content_edge_weight: 0.75
 score_bg_weight: 0.15
 score_style_weight: 0.35
+max_val_batches: 32
 early_stop_patience: 6
-
-# Keep raw samples as the main view; add a clean preview only as a helper.
-sample_show_clean: true
-sample_clean_threshold: 0.52
+amp: false
+grad_clip: 0.5
+d_grad_clip: 0.5
+stop_on_nonfinite: true
+save_every: 1
 sample_every: 1
 num_sample_rows: 4
+log_every: 500
+reset_best: true
+lambda_content_l1: 1.4
+score_content_l1_weight: 0.15
+sample_show_clean: true
+sample_clean_threshold: 0.52
