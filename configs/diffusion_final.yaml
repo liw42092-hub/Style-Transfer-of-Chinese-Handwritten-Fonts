@@ -1,0 +1,23 @@
+extends: configs/writer_ddim_shufa2_x0_sampled_refine.yaml
+
+# Sanity check: if this cannot overfit one style / 16 chars, there is still a
+# code, sampling, normalization, or data-pairing bug.
+ckpt_prefix: debug_overfit_one_style_x0
+debug_overfit: true
+debug_num_styles: 1
+debug_num_chars: 16
+allow_self_refs: true
+
+batch_size: 4
+num_workers: 0
+epochs: 160
+lr: 0.0001
+ema: false
+sample_val_batches: 4
+sample_val_steps: 30
+sample_grid_steps: 30
+steps_per_epoch: 80
+max_train_batches: 0
+early_stop_patience: 0
+save_every: 20
+sample_every: 1

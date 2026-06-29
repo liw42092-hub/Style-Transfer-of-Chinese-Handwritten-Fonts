@@ -1,0 +1,4 @@
+project_root: .
+seed: 2026
+image_size: 128
+num_workers: 2

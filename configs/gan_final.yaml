@@ -1,0 +1,60 @@
+extends: configs/pix2pix_safegan_finetune.yaml
+
+# Roll back to the visually better epoch17 SafeGAN-finetune model and continue
+# with a light style-preserving refinement.
+#
+# Compared with pix2pix_safegan_crisp.yaml this does NOT aggressively clean the
+# output.  The aim is:
+#   1) keep the calligraphy-like dark brush feeling from epoch17;
+#   2) gently recover character readability;
+#   3) avoid drifting to either black blobs or printed Song/Hei content.
+ckpt_prefix: pix2pix_calligraphy_safegan_epoch17_refine
+reset_best: true
+
+epochs: 12
+lr: 0.000006
+d_lr: 0.0000015
+style_encoder_lr_mult: 0.06
+
+# Keep a small adversarial signal for brush texture, but slow the discriminator
+# because it was already too confident after epoch17.
+gan_start_epoch: 0
+gan_ramp_epochs: 1
+adv_weight: 0.008
+d_every: 5
+
+# Preserve the successful epoch17 direction.  Target/style terms remain stronger
+# than content terms; content only acts as a skeleton anchor.
+lambda_l1: 9.5
+lambda_plain_l1: 0.8
+lambda_ssim: 0.9
+lambda_dice: 4.2
+lambda_edge: 3.2
+lambda_content_l1: 1.4
+lambda_content_dice: 3.2
+lambda_content_edge: 3.4
+lambda_ink_bce: 0.08
+lambda_bg_noise: 0.30
+lambda_binary_confidence: 0.010
+lambda_style: 0.0
+lambda_style_stats: 0.24
+lambda_style_triplet: 0.08
+style_triplet_margin: 0.05
+ink_weight: 9.5
+content_weight_in_wl1: 0.42
+
+# Best score should not over-prefer printed-content copying.  It still rewards
+# readable structure, but the validation target and style metrics dominate.
+score_edge_weight: 0.55
+score_content_l1_weight: 0.15
+score_content_dice_weight: 0.65
+score_content_edge_weight: 0.75
+score_bg_weight: 0.15
+score_style_weight: 0.35
+early_stop_patience: 6
+
+# Keep raw samples as the main view; add a clean preview only as a helper.
+sample_show_clean: true
+sample_clean_threshold: 0.52
+sample_every: 1
+num_sample_rows: 4
